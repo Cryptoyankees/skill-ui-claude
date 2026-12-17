@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joltoo Aventures — Nomad Expeditions in Kyrgyzstan</title>
+<meta name="description" content="Joltoo Aventures connects you with a local Kyrgyz operator for 4x4 expeditions across Kyrgyzstan: high-altitude yurts, Tian Shan mountain passes, horses at Song-Köl. Personal support, quote within 24h, no commitment.">
+<link rel="canonical" href="https://joltooaventures.com/en/index.html">
+<link rel="alternate" hreflang="en" href="https://joltooaventures.com/en/index.html">
+<link rel="alternate" hreflang="fr" href="https://joltooaventures.com/index.html">
+<link rel="alternate" hreflang="x-default" href="https://joltooaventures.com/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181712'/%3E%3Cpath d='M4 24 12 10l5 8 3-5 8 11z' fill='%23b8824a'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joltoo Aventures — The Land of Nomads">
+<meta property="og:description" content="4x4 expeditions across Kyrgyzstan, organized with direct, personal support. High-altitude yurts, Tian Shan passes, horses at Song-Köl.">
+<meta property="og:image" content="/images/hero-vallee.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14140f;--ink2:#3a372e;--paper:#f6f2e9;--card:#fffdf8;--stone:#8a8577;
+    --line:#e2daca;--tan:#b8824a;--sand:#e8e0d0;--lake:#6f9b93;--madder:#a8402c;--madder-dk:#8f3421;
+    --slate:#1e2a2c;--ok:#4a6a52;
+    --font-head:'Oswald',sans-serif;--font-body:'Inter',sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--font-body);
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  @media(max-width:640px){.container{padding:0 20px}}
+
+  .eyebrow{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.28em;
+    font-size:.72rem;font-weight:600;color:var(--madder)}
+  h1,h2,h3,h4{font-family:var(--font-head);text-transform:uppercase;line-height:1.05}
+  .btn{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;
+    font-weight:600;padding:15px 30px;border-radius:12px;border:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:10px;transition:transform .25s var(--ease),background .25s,box-shadow .25s;
+    text-decoration:none;touch-action:manipulation}
+  .btn-primary{background:var(--madder);color:#fff}
+  .btn-primary:hover{background:var(--madder-dk);transform:translateY(-3px);box-shadow:0 14px 28px rgba(168,64,44,.28)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:var(--slate);transform:translateY(-3px)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+
+  /* skip link */
+  .skip-link{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:12px 18px;
+    border-radius:8px;z-index:200;transition:top .2s var(--ease);font-family:var(--font-head);
+    text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+  .skip-link:focus{top:12px}
+
+  /* ===== NAV ===== */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:background .3s var(--ease),padding .3s var(--ease),box-shadow .3s var(--ease)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:var(--font-head);font-weight:700;text-transform:uppercase;letter-spacing:.16em;
+    font-size:1.05rem;color:#fff;text-decoration:none;transition:color .3s}
+  .brand b{color:var(--tan);font-weight:400}
+  .nav.scrolled{background:rgba(246,242,233,.92);backdrop-filter:blur(10px);padding:13px 0;box-shadow:0 4px 20px rgba(24,23,18,.06)}
+  .nav.scrolled .brand{color:var(--ink)}
+  .nav.scrolled .navlinks a{color:var(--ink2)}
+  .nav.scrolled .navlinks a:hover{color:var(--madder)}
+  .navlinks{display:flex;align-items:center;gap:34px}
+  .navlinks a{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;
+    font-weight:500;color:rgba(255,255,255,.92);text-decoration:none;transition:color .2s}
+  .navlinks a:hover{color:var(--tan)}
+  .nav-cta{margin-left:8px}
+  .lang-switch{opacity:.85}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;width:44px;height:44px;
+    align-items:center;justify-content:center}
+  .menu-toggle span,.menu-toggle span:before,.menu-toggle span:after{content:"";display:block;width:22px;height:2px;
+    background:#fff;transition:transform .25s,opacity .25s,background .25s;position:relative}
+  .nav.scrolled .menu-toggle span,.nav.scrolled .menu-toggle span:before,.nav.scrolled .menu-toggle span:after{background:var(--ink)}
+  .menu-toggle span:before{position:absolute;top:-7px}
+  .menu-toggle span:after{position:absolute;top:7px}
+  .menu-toggle[aria-expanded="true"] span{background:transparent}
+  .menu-toggle[aria-expanded="true"] span:before{transform:rotate(45deg);top:0}
+  .menu-toggle[aria-expanded="true"] span:after{transform:rotate(-45deg);top:0}
+
+  .mobile-panel{position:fixed;inset:0;background:var(--ink);z-index:99;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:28px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease);
+    padding:0 32px;text-align:center}
+  .mobile-panel.open{opacity:1;visibility:visible}
+  .mobile-panel a{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:1.3rem;
+    color:#fff;text-decoration:none;max-width:100%}
+  .mobile-panel a.mobile-cta{color:var(--tan);font-size:1.05rem}
+
+  @media(max-width:860px){
+    .navlinks{display:none}
+    .menu-toggle{display:flex}
+  }
+
+  /* ===== HERO ===== */
+  .hero{position:relative;min-height:100dvh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:-6% -6%;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;will-change:transform}
+  .hero:after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top,rgba(15,14,10,.92) 0%,rgba(15,14,10,.35) 52%,rgba(15,14,10,.28) 100%)}
+  .hero-content{position:relative;z-index:2;color:#fff;padding:0 0 100px;text-align:center}
+  .hero .eyebrow{color:var(--sand)}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:600;margin:16px auto 22px;max-width:14ch}
+  .hero p.lead{max-width:46ch;font-size:1.08rem;color:rgba(255,255,255,.86);margin:0 auto 34px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.75);
+    display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
+  .scroll-cue span{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.2em;font-size:.62rem}
+  .scroll-cue svg{animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ===== MANIFESTO ===== */
+  .manifesto{padding:120px 0 90px}
+  .manifesto-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+  @media(max-width:860px){.manifesto-grid{grid-template-columns:1fr;gap:36px}}
+  .manifesto h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:500;color:var(--ink);margin:14px 0 0}
+  .manifesto p.body-text{color:var(--ink2);margin-top:20px;max-width:56ch}
+  .manifesto-media{margin-top:32px;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+  .manifesto-media img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:860px){.manifesto-media{aspect-ratio:16/9;margin-top:22px}}
+  .stat-row{margin-top:38px;border-top:1px solid var(--line)}
+  .stat{display:flex;align-items:center;gap:18px;padding:19px 2px;border-bottom:1px solid var(--line);
+    transition:padding-left .25s var(--ease),background .25s var(--ease)}
+  .stat:hover{padding-left:8px;background:rgba(184,130,74,.05)}
+  .stat-icon{width:42px;height:42px;border-radius:12px;background:rgba(184,130,74,.12);
+    display:grid;place-items:center;flex-shrink:0}
+  .stat-icon svg{stroke:var(--madder)}
+  .stat-text{display:flex;flex-direction:column;gap:3px}
+  .stat-label{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.14em;
+    font-size:.66rem;color:var(--tan);font-weight:600}
+  .stat-value{font-family:var(--font-head);font-weight:500;font-size:1.08rem;color:var(--ink);letter-spacing:.01em}
+
+  /* ===== TOPOGRAPHIC MOTIF ===== */
+  .topo-bg{position:relative}
+  .topo-bg:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%238a8577' stroke-width='1'%3E%3Cpath d='M-20 80 C 120 40, 180 140, 300 90 S 480 20, 620 70'/%3E%3Cpath d='M-20 160 C 130 120, 190 220, 300 170 S 470 100, 620 150'/%3E%3Cpath d='M-20 240 C 110 200, 210 300, 300 250 S 490 180, 620 230'/%3E%3Cpath d='M-20 320 C 140 280, 170 380, 300 330 S 460 260, 620 310'/%3E%3Cpath d='M-20 400 C 120 360, 200 460, 300 410 S 480 340, 620 390'/%3E%3Cpath d='M-20 480 C 130 440, 190 540, 300 490 S 470 420, 620 470'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat;background-size:600px 600px;opacity:.05}
+  .coords{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.18em;font-size:.68rem;
+    color:var(--stone)}
+  .coords b{color:var(--tan);font-weight:500}
+
+  /* ===== SECTION HEADERS ===== */
+  .section-head{max-width:640px;margin-bottom:52px}
+  .section-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--font-head);
+    text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;font-weight:600;color:var(--madder);
+    text-decoration:none;transition:gap .2s var(--ease)}
+  .section-link:hover{gap:12px}
+  .section-link-dark{color:var(--tan)}
+  .section-head h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:600;color:var(--ink);margin:12px 0 14px}
+  .section-head p{color:var(--stone);font-size:1.02rem}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+  /* ===== PROOF BAND ===== */
+  .proof-band{background:var(--madder);padding:22px 0}
+  .proof-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none}
+  .proof-list li{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;
+    font-weight:500;color:#fff;display:flex;align-items:center;gap:10px}
+  .proof-list li:before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.6)}
+  .proof-list li:first-child:before{display:none}
+  @media(max-width:640px){.proof-list{flex-direction:column;align-items:center;gap:10px;font-size:.72rem}.proof-list li:before{display:none}}
+
+  /* ===== CIRCUITS ===== */
+  .circuits{padding:90px 0}
+  .circ-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  @media(max-width:1200px){.circ-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:760px){.circ-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.circ-grid{grid-template-columns:1fr}}
+  .circ-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+  .circ-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(24,23,18,.12);border-color:var(--tan)}
+  .circ-ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+  .circ-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .circ-card:hover .circ-ph img{transform:scale(1.08)}
+  .circ-days{position:absolute;top:12px;left:12px;background:rgba(24,23,18,.82);color:#fff;font-family:var(--font-head);
+    font-size:.68rem;letter-spacing:.1em;padding:6px 11px;border-radius:20px;text-transform:uppercase}
+  .circ-info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .circ-info h3{font-size:1.08rem;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+  .circ-info .d{font-size:.84rem;color:var(--stone)}
+  a.circ-card{text-decoration:none;color:inherit;cursor:pointer}
+  .circ-stars{display:flex;gap:3px;margin-top:auto;padding-top:6px}
+  .circ-stars svg{width:15px;height:15px}
+  .circ-stars svg.filled{fill:var(--tan);stroke:var(--tan)}
+  .circ-stars svg.muted{fill:none;stroke:var(--line)}
+  .circ-custom{grid-column:1/-1;display:flex;align-items:center;gap:20px;background:var(--card);
+    border:1.5px solid var(--line);border-radius:20px;padding:28px 32px;text-decoration:none;color:inherit;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+  .circ-custom:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(24,23,18,.12);border-color:var(--tan)}
+  .circ-custom-photo{width:84px;height:84px;border-radius:16px;overflow:hidden;flex-shrink:0}
+  .circ-custom-photo img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:560px){.circ-custom-photo{width:120px;height:90px;border-radius:14px}}
+  .circ-custom-text{flex:1}
+  .circ-custom-text h3{font-family:var(--font-head);text-transform:uppercase;font-weight:600;font-size:1.05rem;
+    color:var(--ink);letter-spacing:.02em;margin-bottom:4px}
+  .circ-custom-text p{font-size:.86rem;color:var(--stone)}
+  .circ-custom-arrow{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:grid;
+    place-items:center;flex-shrink:0;transition:background .2s,border-color .2s}
+  .circ-custom:hover .circ-custom-arrow{background:var(--madder);border-color:var(--madder)}
+  .circ-custom:hover .circ-custom-arrow svg{stroke:#fff}
+  .circ-custom-arrow svg{stroke:var(--ink);transition:stroke .2s}
+  @media(max-width:560px){.circ-custom{flex-direction:column;text-align:center;padding:26px 20px}}
+
+  /* ===== GALLERY / CHAPTERS ===== */
+  .gallery{padding:40px 0 100px}
+  .chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;margin-bottom:14px;
+    border-radius:20px;overflow:hidden;background:var(--card)}
+  .chapter:nth-child(even) .chapter-media{order:2}
+  @media(max-width:860px){
+    .chapter{grid-template-columns:1fr}
+    .chapter:nth-child(even) .chapter-media{order:0}
+  }
+  .chapter-media{position:relative;aspect-ratio:6/5;overflow:hidden}
+  .chapter-media img{width:100%;height:100%;object-fit:cover}
+  .chapter-text{padding:56px}
+  @media(max-width:640px){.chapter-text{padding:36px 26px}}
+  .chapter-num{font-family:var(--font-head);color:var(--tan);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase}
+  .chapter-text h3{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;color:var(--ink);margin:12px 0 14px}
+  .chapter-text p{color:var(--ink2);max-width:46ch}
+
+  /* ===== WHY US ===== */
+  .why{padding:90px 0;background:var(--slate);color:#ece6d8}
+  .why .section-head h2{color:#fff}
+  .why .section-head p{color:#a9a396}
+  .why .eyebrow{color:var(--sand)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  @media(max-width:960px){.why-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.why-grid{grid-template-columns:1fr}}
+  .why-card{padding:8px 4px}
+  .why-icon{width:52px;height:52px;border-radius:14px;background:rgba(224,185,138,.12);display:grid;place-items:center;
+    margin-bottom:20px}
+  .why-icon svg{stroke:var(--sand)}
+  .why-card h3{font-size:1.02rem;font-weight:600;color:#fff;margin-bottom:8px;text-transform:none;letter-spacing:.01em}
+  .why-card p{font-size:.9rem;color:#a9a396}
+
+  /* ===== OPTIONS STRIP ===== */
+  .options{padding:90px 0}
+  .opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:768px){.opt-grid{grid-template-columns:1fr}}
+  .opt-card{display:flex;gap:16px;align-items:center;padding:18px;border:1.5px solid var(--line);border-radius:18px;
+    background:var(--card);transition:border-color .25s,transform .25s}
+  .opt-card:hover{border-color:var(--tan);transform:translateY(-3px)}
+  .opt-thumb{width:76px;height:76px;border-radius:14px;overflow:hidden;flex-shrink:0}
+  .opt-thumb img{width:100%;height:100%;object-fit:cover}
+  .opt-body h4{font-size:.98rem;font-weight:600;text-transform:none;letter-spacing:.01em;color:var(--ink);margin-bottom:4px}
+  .opt-body p{font-size:.82rem;color:var(--stone)}
+
+  /* ===== FINAL CTA ===== */
+  .final-cta{position:relative;min-height:60vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;overflow:hidden;margin:0 0 0}
+  .final-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .final-cta:after{content:"";position:absolute;inset:0;background:rgba(15,14,10,.68);z-index:1}
+  .final-cta-content{position:relative;z-index:2;color:#fff;padding:100px 24px}
+  .final-cta .eyebrow{color:var(--sand)}
+  .final-cta h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:600;margin:14px 0 30px;max-width:16ch;
+    margin-left:auto;margin-right:auto}
+  .final-cta .btn{margin:0 auto}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:#c9c3b4;padding:70px 0 30px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+  @media(max-width:768px){.footer-grid{grid-template-columns:1fr;gap:32px}}
+  .footer-brand .brand{color:#fff;margin-bottom:14px;display:inline-block}
+  .footer-brand p{max-width:38ch;font-size:.88rem;color:#8a8577}
+  .footer-col h4{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;
+    color:var(--sand);margin-bottom:16px}
+  .footer-col a{display:block;font-size:.9rem;color:#c9c3b4;text-decoration:none;margin-bottom:10px;transition:color .2s}
+  .footer-col a:hover{color:var(--tan)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:.78rem;
+    color:#6b6759;flex-wrap:wrap;gap:10px}
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal-stagger.in > *{transition-delay:calc(var(--i,0) * 70ms)}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .scroll-cue svg{animation:none}
+    .hero-bg img{transform:none!important}
+    *{scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- SVG ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" stroke-width="1.8" stroke-linecap="round"/><polyline points="13 6 19 12 13 18" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-guide" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" fill="none" stroke-width="1.6"/><path d="M5 20c0-4 3.2-6.5 7-6.5S19 16 19 20" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="ic-group" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3" fill="none" stroke-width="1.6"/><circle cx="17" cy="10" r="2.4" fill="none" stroke-width="1.6"/><path d="M3.5 19c0-3.3 2.6-5.3 5.5-5.3s5.5 2 5.5 5.3M14.8 19c.3-2.6 1.8-4.4 3.9-4.7" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke-width="1.6"/><path d="M15 9l-2 5-5 2 2-5z" fill="none" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7" stroke-width="1.8"/><line x1="4" y1="12" x2="20" y2="12" stroke-width="1.8"/><line x1="4" y1="17" x2="20" y2="17" stroke-width="1.8"/></symbol>
+    <symbol id="ic-tag" viewBox="0 0 24 24"><path d="M12.5 4.5h5a2 2 0 0 1 2 2v5a2 2 0 0 1-.6 1.4l-8 8a2 2 0 0 1-2.8 0l-5.5-5.5a2 2 0 0 1 0-2.8l8-8a2 2 0 0 1 1.4-.6z" fill="none" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="8" r="1.3" fill="none" stroke-width="1.4"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-4 3.5v-3.5H4z" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ic-badge-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke-width="1.6"/><polyline points="8.3 12.3 10.8 14.8 15.7 9.3" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2" fill="none" stroke-width="1.6"/><line x1="4" y1="9.8" x2="20" y2="9.8" stroke-width="1.6"/><line x1="8" y1="3.5" x2="8" y2="7" stroke-width="1.6" stroke-linecap="round"/><line x1="16" y1="3.5" x2="16" y2="7" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.47 5.18 5.72.62-4.24 3.94 1.14 5.66L12 16.9l-5.09 2.99 1.14-5.66-4.24-3.94 5.72-.62z" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-eagle" viewBox="0 0 24 24"><path d="M2 13c4-3 7-3 10 0 3-3 6-3 10 0-4 1-7 3-10 6-3-3-6-5-10-6z" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ic-horse" viewBox="0 0 24 24"><path d="M6 20v-6c0-4 2-7 5-8 1.5-.5 3 0 3 1.5 0 1-.5 1.5-1.5 2l2 1 2-1 1 1.5-2 1-2.5-.5c-1 .5-1.5 1.5-1.5 3v6" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="7.5" r=".6" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="siteNav">
+  <div class="container nav-inner">
+    <a href="#main-content" class="brand">JOLTOO<b>·</b>AVENTURES</a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#circuits">Circuits</a>
+      <a href="#options">Options</a>
+      <a href="/carnet.html">Guides</a>
+      <a href="/materiel.html">Gear</a>
+      <a href="/index.html" class="lang-switch">FR</a>
+      <a href="/en/reservation.html" class="btn btn-primary nav-cta">Book now</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#circuits">Circuits</a>
+  <a href="#options">Options</a>
+  <a href="/carnet.html">Guides</a>
+  <a href="/materiel.html">Gear</a>
+  <a href="/index.html">Français</a>
+  <a href="/en/reservation.html" class="mobile-cta">Book my expedition →</a>
+</div>
+
+<main id="main-content">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg">
+      <img src="/images/hero-vallee.jpg" alt="Mountain pass on a winding track in Kyrgyzstan" width="1500" height="2000" fetchpriority="high">
+    </div>
+    <div class="container hero-content">
+      <p class="eyebrow">Kyrgyzstan · 4x4 Expeditions</p>
+      <h1>The Land of Nomads</h1>
+      <p class="lead">Joltoo Aventures organizes your 4x4 expedition across Kyrgyzstan: nights in high-altitude yurts, horses at Song-Köl, Tian Shan mountain passes above 3,000&nbsp;m. An authentic adventure, tailored to you.</p>
+      <div class="hero-actions">
+        <a href="#circuits" class="btn btn-primary" style="justify-content:center">See the circuits</a>
+        <a href="/en/reservation.html" class="btn btn-ghost">Plan my trip</a>
+      </div>
+      <p class="coords" style="margin-top:34px;color:rgba(255,255,255,.65)">N 42°33′ · ALT. 3,016 M — SONG-KÖL, TIAN SHAN</p>
+    </div>
+    <a href="#histoire" class="scroll-cue" aria-label="Scroll to content">
+      <span>Discover</span>
+      <svg width="20" height="20" fill="none" stroke="currentColor"><use href="#ic-chevron-down"/></svg>
+    </a>
+  </section>
+
+  <!-- ===== MANIFESTO ===== -->
+  <section class="manifesto topo-bg" id="histoire">
+    <div class="container manifesto-grid">
+      <div class="reveal">
+        <p class="eyebrow">Our philosophy</p>
+        <h2 style="text-transform:none">A World Apart</h2>
+        <div class="manifesto-media">
+          <img src="/images/drapeau-kirghize-lac-turquoise-montagnes.jpg" alt="Kyrgyz flag in front of a turquoise lake surrounded by mountains" loading="lazy">
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="body-text" style="max-width:60ch">Tucked away in the heart of Central Asia, Kyrgyzstan remains one of the last great adventure destinations still largely undiscovered. Here, the Tian Shan peaks watch over endless high-altitude pastures and lakes of an unreal blue. The country still lives to the rhythm of its nomadic herders&nbsp;: you sleep in a yurt, share tea and daily life with local families, and pass horse herds roaming free on the alpine meadows. Far from the beaten track, this little-known destination is best explored by 4x4, close to the wide-open spaces and the people you meet along the way — a raw, authentic adventure.</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-icon"><svg width="19" height="19" fill="none"><use href="#ic-compass"/></svg></div>
+            <div class="stat-text"><span class="stat-label">Trip</span><span class="stat-value">From 6 days</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon"><svg width="19" height="19" fill="none"><use href="#ic-badge-check"/></svg></div>
+            <div class="stat-text"><span class="stat-label">Experience</span><span class="stat-value">5 tried-and-tested circuits</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon"><svg width="19" height="19" fill="none"><use href="#ic-calendar"/></svg></div>
+            <div class="stat-text"><span class="stat-label">Season</span><span class="stat-value">May to September</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROOF BAND ===== -->
+  <div class="proof-band">
+    <ul class="proof-list container">
+      <li>Private 4x4 driver</li>
+      <li>Tailor-made itinerary</li>
+      <li>Best price</li>
+      <li>Pay on arrival</li>
+      <li>Personal service</li>
+      <li>English-speaking driver</li>
+      <li>Nomadic immersion</li>
+    </ul>
+  </div>
+
+  <!-- ===== CIRCUITS ===== -->
+  <section class="circuits" id="circuits">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Our expeditions</p>
+        <h2>Build Your Trip</h2>
+        <p>Five durations, from 6 to 10 days. Day-by-day itinerary on each circuit page — we'll confirm pricing together before you book.</p>
+      </div>
+      <div class="circ-grid reveal-stagger">
+        <a href="/en/circuits-6-jours.html" class="circ-card reveal" style="--i:0" aria-label="See the Adventure &amp; Nature circuit, 6 days">
+          <div class="circ-ph">
+            <img src="/images/canyon-skazka-formations-rocheuses-kirghizstan.jpg" alt="Ochre rock formations in Skazka canyon" width="760" height="1013" loading="lazy">
+            <span class="circ-days">6 days</span>
+          </div>
+          <div class="circ-info">
+            <h3>Adventure &amp; Nature</h3>
+            <p class="d">Konorchek canyon, Issyk-Kul, eagle hunting, a night in a yurt</p>
+            <div class="circ-stars" role="img" aria-label="4 out of 5 stars">
+              <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="muted"><use href="#ic-star"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="/en/circuits-7-jours.html" class="circ-card reveal" style="--i:1" aria-label="See the Grand Tour circuit, 7 days">
+          <div class="circ-ph">
+            <img src="/images/circuit-essentiel.jpg" alt="Ochre rock formations in Skazka canyon" width="760" height="1013" loading="lazy">
+            <span class="circ-days">7 days</span>
+          </div>
+          <div class="circ-info">
+            <h3>Grand Tour</h3>
+            <p class="d">Issyk-Kul, Altyn-Arashan hot springs, a night in a yurt at Song-Köl</p>
+            <div class="circ-stars" role="img" aria-label="4 out of 5 stars">
+              <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="muted"><use href="#ic-star"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="/en/circuits-8-jours.html" class="circ-card reveal" style="--i:2" aria-label="See the Great Traverse circuit, 8 days">
+          <div class="circ-ph">
+            <img src="/images/circuit-grand-tour.jpg" alt="White yurt camp on the shore of Lake Song-Köl" width="760" height="1013" loading="lazy">
+            <span class="circ-days">8 days</span>
+          </div>
+          <div class="circ-info">
+            <h3>Great Traverse</h3>
+            <p class="d">Mountains, a full day and two nights in a yurt at Song-Köl</p>
+            <div class="circ-stars" role="img" aria-label="4 out of 5 stars">
+              <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="muted"><use href="#ic-star"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="/en/circuits-9-jours.html" class="circ-card reveal" style="--i:3" aria-label="See the Silk Road circuit, 9 days">
+          <div class="circ-ph">
+            <img src="/images/circuit-nomade.jpg" alt="Mountain camp near Jyrgalan" width="760" height="1013" loading="lazy">
+            <span class="circ-days">9 days</span>
+          </div>
+          <div class="circ-info">
+            <h3>Silk Road</h3>
+            <p class="d">Tash-Rabat caravanserai, the Silk Road, two nights in a yurt</p>
+            <div class="circ-stars" role="img" aria-label="5 out of 5 stars">
+              <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="/en/circuits-10-jours.html" class="circ-card reveal" style="--i:4" aria-label="See the Complete Expedition circuit, 10 days">
+          <div class="circ-ph">
+            <img src="/images/circuit-expedition.jpg" alt="Pine forest and mountain river" width="760" height="1013" loading="lazy">
+            <span class="circ-days">10 days</span>
+          </div>
+          <div class="circ-info">
+            <h3>Complete Expedition</h3>
+            <p class="d">Altyn-Arashan, two nights in a yurt at Song-Köl, Tash-Rabat</p>
+            <div class="circ-stars" role="img" aria-label="5 out of 5 stars">
+              <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg>
+            </div>
+          </div>
+        </a>
+        <a href="/en/reservation.html?circuit=sur-mesure" class="circ-custom reveal" aria-label="Build a tailor-made circuit">
+          <div class="circ-custom-photo"><img src="/images/cavaliers-galop-steppe-kirghizstan.jpg" alt="Kyrgyz horsemen galloping, meeting herder families" width="200" height="200" loading="lazy"></div>
+          <div class="circ-custom-text">
+            <h3>Tailor-Made</h3>
+            <p>None of these circuits quite fit? Let's build yours together, around what you want.</p>
+          </div>
+          <span class="circ-custom-arrow"><svg width="16" height="16" fill="none"><use href="#ic-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY / CHAPTERS ===== -->
+  <section class="gallery" id="galerie">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Travel journal</p>
+        <h2>What You'll Experience</h2>
+      </div>
+
+      <article class="chapter reveal">
+        <div class="chapter-media">
+          <img src="/images/circuit-grand-tour.jpg" alt="Traditional yurts set up facing the mountains" width="900" height="750" loading="lazy">
+        </div>
+        <div class="chapter-text">
+          <p class="chapter-num">Chapter 01</p>
+          <h3>Sleeping in a Yurt, With a Local Family</h3>
+          <p>At Song-Köl, over 3,000&nbsp;m up, herding families welcome you into their yurt for a night&nbsp;: wool felt, milk tea, the silence of the high pastures. Sharing a hot meal with your hosts, inside the yurt, is a memory that stays with you.</p>
+        </div>
+      </article>
+
+      <article class="chapter reveal">
+        <div class="chapter-media">
+          <img src="/images/option-cheval.jpg" alt="Horses roaming free on the alpine meadows at sunset" width="900" height="750" loading="lazy">
+        </div>
+        <div class="chapter-text">
+          <p class="chapter-num">Chapter 02</p>
+          <h3>Following the Herds on Horseback</h3>
+          <p>The horse is still the shepherd's main means of transport in Kyrgyzstan. We offer one or several days in the saddle, guided by a local herder.</p>
+        </div>
+      </article>
+
+      <article class="chapter reveal">
+        <div class="chapter-media">
+          <img src="/images/option-guide-4x4.jpg" alt="UAZ 4x4 parked at the foot of a pine forest" width="900" height="750" loading="lazy">
+        </div>
+        <div class="chapter-text">
+          <p class="chapter-num">Chapter 03</p>
+          <h3>Riding in a UAZ, Where the Tarmac Ends</h3>
+          <p>Mountain tracks call for a Soviet-era 4x4 — indestructible and built for the terrain. Off the beaten path&nbsp;: after a genuinely technical drive, the old UAZ delivers you to breathtaking scenery. Your English-speaking driver knows every ford and every herding family along the way.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section class="why" id="pourquoi">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Joltoo Aventures</p>
+        <h2>Real Travel, Without Giving Up Comfort</h2>
+      </div>
+      <div class="why-grid reveal-stagger">
+        <div class="why-card reveal" style="--i:0">
+          <div class="why-icon"><svg width="24" height="24" fill="none" stroke="currentColor"><use href="#ic-compass"/></svg></div>
+          <h3>A Journey Lived First-Hand</h3>
+          <p>Our founder has travelled this route before you. Every circuit comes from real experience, not a brochure.</p>
+        </div>
+        <div class="why-card reveal" style="--i:1">
+          <div class="why-icon"><svg width="24" height="24" fill="none" stroke="currentColor"><use href="#ic-chat"/></svg></div>
+          <h3>Transparent, Down to the Language</h3>
+          <p>On the ground, your driver speaks English. All planning and support before and during your trip is handled directly with us.</p>
+        </div>
+        <div class="why-card reveal" style="--i:2">
+          <div class="why-icon"><svg width="24" height="24" fill="none" stroke="currentColor"><use href="#ic-tag"/></svg></div>
+          <h3>Fair Pricing</h3>
+          <p>No hidden margin: the price of the stay is the local operator's own rate, paid on site, in cash.</p>
+        </div>
+        <div class="why-card reveal" style="--i:3">
+          <div class="why-icon"><svg width="24" height="24" fill="none" stroke="currentColor"><use href="#ic-group"/></svg></div>
+          <h3>Small Groups</h3>
+          <p>Expeditions designed for small group sizes — never for mass tourism.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPTIONS ===== -->
+  <section class="options" id="options">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Add if you like</p>
+        <h2>Personalize Your Trip</h2>
+        <p>Nothing is required — add them when you make your booking request.</p>
+      </div>
+      <div class="opt-grid reveal-stagger">
+        <div class="opt-card reveal" style="--i:0">
+          <div class="opt-thumb"><img src="/images/option-cheval.jpg" alt="Horses roaming free on the alpine meadows at sunset" width="76" height="76" loading="lazy"></div>
+          <div class="opt-body">
+            <h4>Horseback Riding at Song-Köl</h4>
+            <p>A day on horseback across the high pastures with a local herder</p>
+          </div>
+        </div>
+        <div class="opt-card reveal" style="--i:1">
+          <div class="opt-thumb"><img src="/images/option-peche.jpg" alt="Green valley near a mountain stream" width="76" height="76" loading="lazy"></div>
+          <div class="opt-body">
+            <h4>Fishing Day</h4>
+            <p>Trout in a high-altitude lake, local guide, campfire</p>
+          </div>
+        </div>
+        <div class="opt-card reveal" style="--i:2">
+          <div class="opt-thumb"><img src="/images/option-guide-4x4.jpg" alt="UAZ 4x4 parked at the foot of a pine forest" width="76" height="76" loading="lazy"></div>
+          <div class="opt-body">
+            <h4>English-Speaking Guide</h4>
+            <p>A guide who speaks English with you throughout the trip</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final-cta">
+    <img src="/images/circuit-essentiel.jpg" alt="Ochre rock formations in Skazka canyon" width="760" height="1013" loading="lazy">
+    <div class="final-cta-content">
+      <p class="eyebrow">Ready to go?</p>
+      <h2>Build Your Expedition in Minutes</h2>
+      <a href="/en/reservation.html" class="btn btn-primary">Book my expedition</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#main-content" class="brand">JOLTOO<b>·</b>AVENTURES</a>
+        <p>4x4 expeditions across Kyrgyzstan. Small groups, personal support, nomadic immersion.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#circuits">Circuits</a>
+        <a href="#galerie">Gallery</a>
+        <a href="#pourquoi">Why Us</a>
+        <a href="#options">Options</a>
+        <a href="/carnet.html">Guides</a>
+        <a href="/materiel.html">Gear</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact & Legal</h4>
+        <a href="mailto:bonjour@joltooaventures.com">bonjour@joltooaventures.com</a>
+        <a href="/en/reservation.html">Request a Quote</a>
+        <a href="/mentions-legales.html">Legal Notice</a>
+        <a href="/cgv.html">Terms & Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Joltoo Aventures — All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('siteNav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobilePanel = document.getElementById('mobilePanel');
+  menuToggle.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!open));
+    menuToggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    mobilePanel.classList.toggle('open', !open);
+    document.body.style.overflow = open ? '' : 'hidden';
+  });
+  mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+    mobilePanel.classList.remove('open');
+    document.body.style.overflow = '';
+  }));
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal
+  if('IntersectionObserver' in window && !reducedMotion){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // Subtle hero parallax (background layer only, transform-based)
+  if(!reducedMotion){
+    const heroBg = document.getElementById('heroBg');
+    const heroSection = document.querySelector('.hero');
+    let ticking = false;
+    const updateParallax = () => {
+      const rect = heroSection.getBoundingClientRect();
+      if(rect.bottom > 0){
+        const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
+        heroBg.style.transform = `translateY(${progress * 9}%)`;
+      }
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if(!ticking){ requestAnimationFrame(updateParallax); ticking = true; }
+    }, {passive:true});
+  }
+</script>
+</body>
+</html>

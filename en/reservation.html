@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book — Joltoo Aventures</title>
+<link rel="canonical" href="https://joltooaventures.com/en/reservation.html">
+<link rel="alternate" hreflang="en" href="https://joltooaventures.com/en/reservation.html">
+<link rel="alternate" hreflang="fr" href="https://joltooaventures.com/reservation.html">
+<link rel="alternate" hreflang="x-default" href="https://joltooaventures.com/reservation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14140f;--ink2:#3a372e;--paper:#f6f2e9;--card:#fffdf8;--stone:#8a8577;
+    --line:#e2daca;--tan:#b8824a;--sand:#e8e0d0;--lake:#6f9b93;--madder:#a8402c;--madder-dk:#8f3421;
+    --slate:#1e2a2c;--ok:#4a6a52;
+    --font-head:'Oswald',sans-serif;--font-body:'Inter',sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --r-sm:10px;--r-md:14px;--r-lg:20px;
+    --shadow-md:0 10px 24px rgba(24,23,18,.1);--shadow-lg:0 20px 40px rgba(24,23,18,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .shell{max-width:1100px;margin:0 auto;padding:0 0 90px}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+
+  /* hero strip with real photo */
+  .hero{position:relative;height:320px;overflow:hidden;display:flex;align-items:flex-end}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,14,10,.92) 0%,rgba(15,14,10,.25) 55%,rgba(15,14,10,.3) 100%)}
+  .hero .htext{position:relative;z-index:2;padding:0 30px 28px;color:#fff}
+  .hero .ey{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.3em;font-size:.68rem;color:var(--sand);font-weight:600}
+  .hero h1{font-family:var(--font-head);text-transform:uppercase;font-weight:600;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.02;margin-top:10px}
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;
+    align-items:center;padding:20px 30px}
+  .brand{font-family:var(--font-head);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:1rem;color:#fff}
+  .brand b{color:var(--tan);font-weight:400}
+  .backlink{font-size:.78rem;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;
+    background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);
+    transition:background .2s var(--ease),transform .2s var(--ease);white-space:nowrap;flex-shrink:0}
+  .backlink:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+  @media(max-width:480px){
+    .topbar{padding:16px 18px}
+    .brand{font-size:.8rem;letter-spacing:.1em}
+    .backlink{font-size:.68rem;padding:7px 11px}
+  }
+
+  .body{padding:36px 30px 0}
+  .intro{color:var(--ink2);max-width:58ch;margin-bottom:24px;font-size:1rem}
+
+  /* ===== PERSONALIZED ENCART ===== */
+  .encart-perso{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,var(--slate) 0%,#26362f 100%);
+    color:#ece6d8;border-radius:var(--r-lg);padding:22px 26px;margin-bottom:32px;box-shadow:var(--shadow-md);
+    border:1px solid rgba(224,185,138,.18)}
+  .ep-icon{width:46px;height:46px;border-radius:50%;background:rgba(224,185,138,.14);display:grid;place-items:center;flex-shrink:0}
+  .ep-icon svg{stroke:var(--sand)}
+  .ep-eyebrow{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.2em;font-size:.66rem;color:var(--sand);font-weight:600}
+  .ep-title{font-family:var(--font-head);text-transform:none;font-weight:500;font-size:clamp(1.05rem,2.4vw,1.35rem);
+    margin-top:4px;letter-spacing:.01em;line-height:1.25}
+  .ep-title span{color:var(--sand);font-weight:600;transition:opacity .2s}
+  @media(max-width:560px){.encart-perso{padding:18px}}
+
+  /* ===== STEPPER ===== */
+  .stepper{display:flex;align-items:flex-start;margin-bottom:34px}
+  .step-item{display:flex;flex-direction:column;align-items:center;gap:9px;flex-shrink:0;width:76px}
+  .step-circle{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);
+    display:grid;place-items:center;font-family:var(--font-head);font-weight:600;font-size:.85rem;color:var(--stone);
+    transition:all .3s var(--ease)}
+  .step-item.active .step-circle{border-color:var(--madder);color:var(--madder);box-shadow:0 0 0 5px rgba(168,64,44,.12)}
+  .step-item.done .step-circle{background:var(--madder);border-color:var(--madder);color:#fff}
+  .step-label{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:.64rem;color:var(--stone);text-align:center}
+  .step-item.active .step-label,.step-item.done .step-label{color:var(--ink)}
+  .step-line{flex:1;height:2px;background:var(--line);margin-top:17px;transition:background .4s var(--ease)}
+  .step-line.done{background:var(--madder)}
+  @media(max-width:520px){.step-item{width:auto}.step-label{display:none}}
+
+  .grid{display:grid;grid-template-columns:1fr 330px;gap:32px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}.summary{position:static!important}}
+
+  .page{display:none;animation:fade .45s var(--ease)}
+  .page.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h2{font-family:var(--font-head);text-transform:uppercase;font-weight:600;font-size:clamp(1.4rem,3vw,1.8rem);margin-bottom:5px}
+  .hint{color:var(--stone);font-size:.88rem;margin-bottom:24px}
+
+  /* circuit cards WITH photos */
+  .circ-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:560px){.circ-grid{grid-template-columns:1fr}}
+  .circ{border:1.5px solid var(--line);border-radius:var(--r-lg);overflow:hidden;cursor:pointer;background:var(--card);
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);position:relative}
+  .circ:hover{border-color:var(--tan);transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .circ.sel{border-color:var(--madder);box-shadow:0 0 0 3px rgba(168,64,44,.14)}
+  .circ .ph{height:140px;position:relative;overflow:hidden}
+  .circ .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .circ:hover .ph img{transform:scale(1.08)}
+  .circ .days{position:absolute;top:10px;left:10px;background:rgba(24,23,18,.82);color:#fff;
+    font-family:var(--font-head);font-size:.7rem;letter-spacing:.1em;padding:5px 11px;border-radius:20px;text-transform:uppercase}
+  .circ .chk{position:absolute;top:10px;right:10px;width:25px;height:25px;border-radius:50%;
+    background:rgba(255,255,255,.92);border:1.5px solid #fff;display:grid;place-items:center;transition:all .18s}
+  .circ.sel .chk{background:var(--madder);border-color:var(--madder)}
+  .circ.sel .chk:after{content:"";width:6px;height:11px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg) translateY(-1px)}
+  .circ .info{padding:15px 17px 17px;display:flex;flex-direction:column;gap:7px}
+  .circ h3{font-family:var(--font-head);text-transform:uppercase;font-weight:600;font-size:1.05rem;letter-spacing:.02em}
+  .circ .d{font-size:.79rem;color:var(--stone)}
+  .circ-stars{display:flex;gap:3px}
+  .circ-stars svg{width:15px;height:15px}
+  .circ-stars svg.filled{fill:var(--tan);stroke:var(--tan)}
+  .circ-stars svg.muted{fill:none;stroke:var(--line)}
+  .circ-sur-mesure{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:30px 18px;gap:8px;min-height:140px}
+  .circ-sur-mesure .sm-icon{width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+  .circ-sur-mesure h3{font-family:var(--font-head);text-transform:uppercase;font-weight:600;font-size:1.05rem}
+  .circ-sur-mesure p{font-size:.78rem;color:var(--stone)}
+
+  /* ===== PAX SLIDER ===== */
+  .pax-wrap{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px 24px}
+  .pax-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .lb{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;color:var(--ink2);font-weight:500}
+  .pax-badge{font-family:var(--font-head);font-weight:600;font-size:1.15rem;color:#fff;background:var(--madder);
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+  .pax-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
+    background:var(--line);outline:none;cursor:pointer;margin:20px 0 10px;touch-action:manipulation}
+  .pax-slider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+    background:var(--madder);border:4px solid #fff;box-shadow:0 3px 10px rgba(168,64,44,.45);cursor:pointer;
+    transition:transform .15s var(--ease)}
+  .pax-slider::-webkit-slider-thumb:hover{transform:scale(1.1)}
+  .pax-slider::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--madder);
+    border:4px solid #fff;box-shadow:0 3px 10px rgba(168,64,44,.45);cursor:pointer;transition:transform .15s var(--ease)}
+  .pax-slider::-moz-range-thumb:hover{transform:scale(1.1)}
+  .pax-slider::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
+  .pax-scale{display:flex;justify-content:space-between;padding:0 2px}
+  .pax-scale span{font-family:var(--font-head);font-size:.72rem;color:var(--stone)}
+  .pax-hint{font-size:.78rem;color:var(--stone);margin-top:12px}
+
+  /* options with photo thumb */
+  .opt{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:13px;cursor:pointer;background:var(--card);transition:all .2s var(--ease);margin-bottom:12px}
+  .opt:hover{border-color:var(--tan);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .opt.sel{border-color:var(--madder);background:#fcf4ef;box-shadow:0 0 0 3px rgba(168,64,44,.08)}
+  .opt .othumb{width:66px;height:66px;border-radius:10px;object-fit:cover;flex-shrink:0}
+  .opt .otxt{flex:1}
+  .opt .ot{font-family:var(--font-head);text-transform:uppercase;font-weight:500;letter-spacing:.03em;font-size:.98rem}
+  .opt .od{font-size:.78rem;color:var(--stone)}
+  .opt .op{font-family:var(--font-head);color:var(--madder);font-weight:500;font-size:.88rem;white-space:nowrap}
+  .opt .ochk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;display:grid;place-items:center}
+  .opt.sel .ochk{background:var(--madder);border-color:var(--madder)}
+  .opt.sel .ochk:after{content:"";width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg) translateY(-1px)}
+
+  /* CALENDAR */
+  .cal{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px;max-width:400px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .cal-head .m{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:1rem}
+  .cal-nav{width:34px;height:34px;border:1.5px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;
+    font-size:1rem;color:var(--ink);display:grid;place-items:center;transition:all .15s var(--ease)}
+  .cal-nav:hover:not(:disabled){border-color:var(--tan);background:var(--paper)}
+  .cal-nav:disabled{opacity:.3;cursor:not-allowed}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+  .cal-dow span{text-align:center;font-family:var(--font-head);font-size:.66rem;letter-spacing:.06em;color:var(--stone);text-transform:uppercase}
+  .cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-day{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:.9rem;cursor:pointer;
+    border:1.5px solid transparent;transition:all .15s var(--ease)}
+  .cal-day:hover:not(.disabled):not(.empty){background:var(--paper);border-color:var(--tan)}
+  .cal-day.disabled{color:#cfc8b7;cursor:not-allowed}
+  .cal-day.empty{cursor:default}
+  .cal-day.sel{background:var(--madder);color:#fff;font-weight:600;transform:scale(1.06)}
+  .cal-note{font-size:.76rem;color:var(--stone);margin-top:14px;display:flex;align-items:center;gap:8px}
+  .flexbtn{margin-top:14px}
+  .flexbtn label{display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--ink2);cursor:pointer}
+  .flexbtn input{width:18px;height:18px;accent-color:var(--madder)}
+
+  label.fld{display:block;margin-bottom:16px}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);
+    border-radius:var(--r-sm);font-family:var(--font-body);font-size:.95rem;background:var(--card);color:var(--ink);
+    transition:border-color .2s,box-shadow .2s}
+  input:focus,textarea:focus{outline:none;border-color:var(--tan);box-shadow:0 0 0 3px rgba(184,130,74,.14)}
+  textarea{resize:vertical;min-height:88px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.two-col{grid-template-columns:1fr}}
+
+  .nav{display:flex;justify-content:space-between;margin-top:30px;gap:12px}
+  .btn{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;font-weight:600;
+    padding:15px 28px;border:none;border-radius:var(--r-sm);cursor:pointer;transition:all .22s var(--ease)}
+  .btn-primary{background:var(--madder);color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--madder-dk);transform:translateY(-2px);box-shadow:0 10px 22px rgba(168,64,44,.28)}
+  .btn-ghost{background:transparent;color:var(--ink2);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--tan)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+  .summary{position:sticky;top:20px;background:linear-gradient(150deg,var(--slate) 0%,#233330 100%);color:#ece6d8;
+    border-radius:var(--r-lg);padding:26px;border:1px solid #2c3c37;box-shadow:var(--shadow-md)}
+  .summary h3{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--sand);font-weight:600;margin-bottom:16px}
+  .sline{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(236,230,216,.1);font-size:.88rem}
+  .sline .k{color:#a9a396}
+  .sline .v{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.03em;text-align:right}
+  .sline.empty .v{color:#5f5a4e;font-style:italic;text-transform:none;font-family:var(--font-body)}
+  .stotal{margin-top:16px;font-size:.78rem;color:#a9a396;line-height:1.5}
+  .stotal b{color:#fff;font-size:1rem}
+  .snote{margin-top:14px;font-size:.72rem;color:#8a8577;border-top:1px solid rgba(236,230,216,.1);padding-top:12px}
+
+  .confirm-panel{text-align:center;padding:24px 10px}
+  .confirm-panel .badge{width:68px;height:68px;border-radius:50%;background:var(--ok);margin:0 auto 20px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(74,106,82,.3)}
+  .confirm-panel .badge:after{content:"";width:15px;height:26px;border:3px solid #fff;border-top:0;border-left:0;transform:rotate(45deg) translateY(-2px)}
+  .confirm-panel h2{font-size:1.8rem;margin-bottom:10px}
+  .confirm-panel p{color:var(--ink2);max-width:44ch;margin:0 auto 8px}
+  .recap{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-md);padding:20px;margin:22px auto 0;max-width:380px;text-align:left}
+  .recap .sline{color:var(--ink)}
+  .recap .sline .k{color:var(--stone)}
+  .recap .sline:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.47 5.18 5.72.62-4.24 3.94 1.14 5.66L12 16.9l-5.09 2.99 1.14-5.66-4.24-3.94 5.72-.62z" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+
+  <div class="hero">
+    <img src="/images/hero-vallee.jpg" alt="Mountain pass in Kyrgyzstan" width="1500" height="2000">
+    <div class="topbar">
+      <div class="brand">JOLTOO<b>·</b>AVENTURES</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="/reservation.html" class="backlink" style="background:transparent;border-color:rgba(255,255,255,.4)">FR</a>
+        <a href="/en/index.html" class="backlink">← Back</a>
+      </div>
+    </div>
+    <div class="htext">
+      <div class="ey">Booking request · No commitment</div>
+      <h1>Build your expedition</h1>
+    </div>
+  </div>
+
+  <div class="body">
+    <p class="intro">Tell us what you're dreaming of. We'll get back to you within 24h with a personalized quote and confirmed dates. No payment at this stage.</p>
+
+    <div class="encart-perso">
+      <div class="ep-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="8.4"/><path d="M15 9l-2 5-5 2 2-5z" stroke-linejoin="round"/></svg></div>
+      <div>
+        <p class="ep-eyebrow">Tailor-made, with you</p>
+        <h2 class="ep-title">Build your expedition with <span id="epName">Joltoo&nbsp;Aventures</span></h2>
+      </div>
+    </div>
+
+    <div class="stepper" id="stepper">
+      <div class="step-item active" data-step="1"><span class="step-circle">1</span><span class="step-label">Circuit</span></div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="2"><span class="step-circle">2</span><span class="step-label">Options</span></div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="3"><span class="step-circle">3</span><span class="step-label">Dates</span></div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="4"><span class="step-circle">4</span><span class="step-label">Contact</span></div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <!-- STEP 1 -->
+        <div class="page on" id="p1">
+          <h2>Your circuit</h2>
+          <p class="hint">Choose a starting point — we'll tailor it together afterward. Prices shown are starting rates, per person.</p>
+          <div class="circ-grid" id="circuits">
+            <div class="circ" data-circ="Adventure &amp; Nature — 6 days" data-key="6-jours" data-duration="6">
+              <div class="ph"><img src="/images/canyon-skazka-formations-rocheuses-kirghizstan.jpg" alt="Ochre rock formations in Skazka canyon" width="760" height="1013" loading="lazy"><span class="days">6 days</span><span class="chk"></span></div>
+              <div class="info">
+                <h3>Adventure &amp; Nature</h3>
+                <div class="d">Konorchek canyon, Issyk-Kul, eagle hunting, a night in a yurt</div>
+                <div class="circ-stars" role="img" aria-label="4 out of 5 stars">
+                  <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="muted"><use href="#ic-star"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="circ" data-circ="Grand Tour — 7 days" data-key="7-jours" data-duration="7">
+              <div class="ph"><img src="/images/circuit-essentiel.jpg" alt="Ochre rock formations in Skazka canyon" width="760" height="1013" loading="lazy"><span class="days">7 days</span><span class="chk"></span></div>
+              <div class="info">
+                <h3>Grand Tour</h3>
+                <div class="d">Issyk-Kul, Altyn-Arashan hot springs, a night in a yurt at Song-Köl</div>
+                <div class="circ-stars" role="img" aria-label="4 out of 5 stars">
+                  <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="muted"><use href="#ic-star"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="circ" data-circ="Great Traverse — 8 days" data-key="8-jours" data-duration="8">
+              <div class="ph"><img src="/images/circuit-grand-tour.jpg" alt="White yurt camp on the shore of Lake Song-Köl" width="760" height="1013" loading="lazy"><span class="days">8 days</span><span class="chk"></span></div>
+              <div class="info">
+                <h3>Great Traverse</h3>
+                <div class="d">Mountains, a full day and two nights in a yurt at Song-Köl</div>
+                <div class="circ-stars" role="img" aria-label="4 out of 5 stars">
+                  <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="muted"><use href="#ic-star"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="circ" data-circ="Silk Road — 9 days" data-key="9-jours" data-duration="9">
+              <div class="ph"><img src="/images/circuit-nomade.jpg" alt="Mountain camp near Jyrgalan" width="760" height="1013" loading="lazy"><span class="days">9 days</span><span class="chk"></span></div>
+              <div class="info">
+                <h3>Silk Road</h3>
+                <div class="d">Tash-Rabat caravanserai, the Silk Road, two nights in a yurt</div>
+                <div class="circ-stars" role="img" aria-label="5 out of 5 stars">
+                  <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="circ" data-circ="Complete Expedition — 10 days" data-key="10-jours" data-duration="10">
+              <div class="ph"><img src="/images/circuit-expedition.jpg" alt="Pine forest and mountain river" width="760" height="1013" loading="lazy"><span class="days">10 days</span><span class="chk"></span></div>
+              <div class="info">
+                <h3>Complete Expedition</h3>
+                <div class="d">Altyn-Arashan, two nights in a yurt at Song-Köl, Tash-Rabat</div>
+                <div class="circ-stars" role="img" aria-label="5 out of 5 stars">
+                  <svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg><svg class="filled"><use href="#ic-star"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="circ circ-sur-mesure" data-circ="Tailor-made" data-key="sur-mesure">
+              <div class="sm-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.4"/><path d="M15 9l-2 5-5 2 2-5z" stroke-linejoin="round"/></svg></div>
+              <h3>Tailor-made</h3>
+              <p>None of these circuits quite fit? Let's build yours together.</p>
+            </div>
+          </div>
+
+          <div class="pax-wrap">
+            <div class="pax-head">
+              <span class="lb">How many travelers?</span>
+              <span class="pax-badge" id="paxBadge">2</span>
+            </div>
+            <input type="range" id="paxRange" class="pax-slider" min="1" max="6" step="1" value="2"
+              aria-label="Number of travelers" aria-valuemin="1" aria-valuemax="6" aria-valuenow="2">
+            <div class="pax-scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <p class="pax-hint">From 1 (solo) to 6 people per group.</p>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="page" id="p2">
+          <h2>Your options</h2>
+          <p class="hint">Add experiences. Nothing is required.</p>
+          <div class="opt" data-opt="Horseback riding at Song-Köl">
+            <img class="othumb" src="/images/option-cheval.jpg" alt="Horses roaming free on the alpine meadows" width="64" height="64" loading="lazy"><div class="otxt"><div class="ot">Horseback riding at Song-Köl</div><div class="od">A day on horseback across the high pastures with a local herder</div></div>
+            <span class="op">+€120/person</span><span class="ochk"></span>
+          </div>
+          <div class="opt" data-opt="Fishing day">
+            <img class="othumb" src="/images/option-peche.jpg" alt="Green valley near a mountain stream" width="64" height="64" loading="lazy"><div class="otxt"><div class="ot">Fishing day</div><div class="od">Trout in a high-altitude lake, local guide, campfire</div></div>
+            <span class="op">+€90/person</span><span class="ochk"></span>
+          </div>
+          <div class="opt" data-opt="English-speaking guide">
+            <img class="othumb" src="/images/option-guide-4x4.jpg" alt="UAZ 4x4 at the foot of the forest" width="64" height="64" loading="lazy"><div class="otxt"><div class="ot">English-speaking guide</div><div class="od">A dedicated guide with you throughout the trip, for richer commentary and insight</div></div>
+            <span class="op">On request</span><span class="ochk"></span>
+          </div>
+        </div>
+
+        <!-- STEP 3 : CALENDAR -->
+        <div class="page" id="p3">
+          <h2>Your dates</h2>
+          <p class="hint">Choose your preferred departure date. Season runs May → September, through 2028.</p>
+          <div class="cal">
+            <div class="cal-head">
+              <button class="cal-nav" id="prevM" onclick="navM(-1)">‹</button>
+              <div class="m" id="calM"></div>
+              <button class="cal-nav" id="nextM" onclick="navM(1)">›</button>
+            </div>
+            <div class="cal-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="cal-days" id="calDays"></div>
+            <div class="flexbtn"><label><input type="checkbox" id="flexDates"> My dates are flexible (± a few days)</label></div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="page" id="p4">
+          <h2>Your details</h2>
+          <p class="hint">So we can send you your quote. We don't share anything.</p>
+          <div class="two-col">
+            <label class="fld"><span class="lb">First name</span><input type="text" id="fname" placeholder="First name"></label>
+            <label class="fld"><span class="lb">Last name</span><input type="text" id="lname" placeholder="Last name"></label>
+          </div>
+          <label class="fld"><span class="lb">Email</span><input type="email" id="email" placeholder="you@email.com"></label>
+          <div class="two-col">
+            <label class="fld"><span class="lb">Phone / WhatsApp</span><input type="tel" id="phone" placeholder="+1…"></label>
+            <label class="fld"><span class="lb">Country</span><input type="text" id="country" placeholder="Country"></label>
+          </div>
+          <label class="fld"><span class="lb">Anything else about your trip? (optional)</span><textarea id="msg" placeholder="Preferences, comfort level, questions…"></textarea></label>
+        </div>
+
+        <!-- CONFIRM -->
+        <div class="page" id="pdone">
+          <div class="confirm-panel">
+            <div class="badge"></div>
+            <h2>Request sent!</h2>
+            <p>Thank you <span id="dname">!</span> We'll get back to you within 24h with your personalized quote.</p>
+            <p style="font-size:.85rem;color:var(--stone)">No payment has been made — everything will be arranged together before confirming.</p>
+            <div class="recap" id="drecap"></div>
+          </div>
+        </div>
+
+        <div class="nav" id="navbtns">
+          <button class="btn btn-ghost" id="prev" onclick="go(-1)" style="visibility:hidden">← Back</button>
+          <button class="btn btn-primary" id="next" onclick="go(1)">Continue →</button>
+        </div>
+        <p id="sendError" style="display:none;color:var(--madder);font-size:.85rem;margin-top:14px;text-align:center">
+          Sending failed. Check your connection and try again, or email us directly at <a href="mailto:contact@joltooaventures.com" style="text-decoration:underline">contact@joltooaventures.com</a>.
+        </p>
+        <p id="emailMissing" style="display:none;color:var(--madder);font-size:.85rem;margin-top:14px;text-align:center">
+          Please enter your email so we can get back to you.
+        </p>
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="summary" id="summary">
+        <h3>Your expedition</h3>
+        <div class="sline empty" id="s-circ"><span class="k">Circuit</span><span class="v">To choose</span></div>
+        <div class="sline" id="s-pax"><span class="k">Travelers</span><span class="v">2</span></div>
+        <div class="sline empty" id="s-opt"><span class="k">Options</span><span class="v">None</span></div>
+        <div class="sline empty" id="s-date"><span class="k">Departure</span><span class="v">To be defined</span></div>
+        <div class="stotal">
+          Stay: <b id="s-est">—</b>
+        </div>
+        <div class="snote">* See terms based on dates, options and number of travelers.</div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="/data/pricing.js"></script>
+<script>
+  const state={step:1,circ:null,circKey:null,duration:null,pax:2,opts:[],date:null,flex:false};
+  const pages=['p1','p2','p3','p4'];
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const MONTHS_SHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  document.querySelectorAll('#circuits .circ').forEach(el=>{
+    el.onclick=()=>{
+      document.querySelectorAll('#circuits .circ').forEach(p=>p.classList.remove('sel'));
+      el.classList.add('sel');
+      state.circ=el.dataset.circ;state.circKey=el.dataset.key;
+      state.duration=el.dataset.duration?+el.dataset.duration:null;
+      updateSummary();validate();
+    };
+  });
+  document.querySelectorAll('.opt').forEach(el=>{
+    el.onclick=()=>{el.classList.toggle('sel');const n=el.dataset.opt;
+      if(el.classList.contains('sel'))state.opts.push(n);else state.opts=state.opts.filter(o=>o!==n);
+      updateSummary();};
+  });
+
+  // PAX SLIDER (1-6)
+  const paxRange=document.getElementById('paxRange');
+  const paxBadge=document.getElementById('paxBadge');
+  function updatePaxSlider(){
+    const pct=((state.pax-1)/(6-1))*100;
+    paxRange.style.background=`linear-gradient(to right, var(--madder) ${pct}%, var(--line) ${pct}%)`;
+    paxRange.value=state.pax;
+    paxRange.setAttribute('aria-valuenow',state.pax);
+    paxBadge.textContent=state.pax;
+  }
+  paxRange.addEventListener('input',e=>{state.pax=+e.target.value;updatePaxSlider();updateSummary();});
+  updatePaxSlider();
+
+  // PERSONALIZED ENCART
+  const epName=document.getElementById('epName');
+  document.getElementById('fname').addEventListener('input',e=>{
+    const v=e.target.value.trim();
+    epName.textContent=v?v:'Joltoo Aventures';
+  });
+
+  function updateSummary(){
+    const sc=document.getElementById('s-circ');
+    if(state.circ){sc.classList.remove('empty');sc.querySelector('.v').textContent=state.circ;}
+    document.getElementById('s-pax').querySelector('.v').textContent=state.pax;
+    const so=document.getElementById('s-opt');
+    if(state.opts.length){so.classList.remove('empty');so.querySelector('.v').textContent=state.opts.length+' selected';}
+    else{so.classList.add('empty');so.querySelector('.v').textContent='None';}
+    const est=document.getElementById('s-est');
+    const price=(state.duration&&SEJOUR_PRICING[state.duration])?SEJOUR_PRICING[state.duration][4]:null;
+    est.textContent=price?('from €'+price.toLocaleString('en-US')+'/person*'):'quote on request';
+  }
+
+  // CALENDAR — season May to September, each year from SEASON_MIN_YEAR to SEASON_MAX_YEAR
+  const SEASON_START_MONTH=4, SEASON_END_MONTH=8; // May .. September (0-indexed)
+  const SEASON_MIN_YEAR=2026, SEASON_MAX_YEAR=2028;
+  const today=new Date(); today.setHours(0,0,0,0);
+
+  function initialCalPosition(){
+    let y=today.getFullYear(), m=today.getMonth();
+    if(y<SEASON_MIN_YEAR){y=SEASON_MIN_YEAR;m=SEASON_START_MONTH;}
+    else if(y>SEASON_MAX_YEAR){y=SEASON_MAX_YEAR;m=SEASON_END_MONTH;}
+    else if(m<SEASON_START_MONTH){m=SEASON_START_MONTH;}
+    else if(m>SEASON_END_MONTH){y=Math.min(y+1,SEASON_MAX_YEAR);m=SEASON_START_MONTH;}
+    return {y,m};
+  }
+  let {y:calYear, m:calMonth}=initialCalPosition();
+
+  function renderCal(){
+    document.getElementById('calM').textContent=MONTHS[calMonth]+' '+calYear;
+    document.getElementById('prevM').disabled=(calYear===SEASON_MIN_YEAR&&calMonth<=SEASON_START_MONTH);
+    document.getElementById('nextM').disabled=(calYear===SEASON_MAX_YEAR&&calMonth>=SEASON_END_MONTH);
+    const first=new Date(calYear,calMonth,1);
+    let start=(first.getDay()+6)%7; // Monday=0
+    const dim=new Date(calYear,calMonth+1,0).getDate();
+    const wrap=document.getElementById('calDays');wrap.innerHTML='';
+    for(let i=0;i<start;i++){const e=document.createElement('div');e.className='cal-day empty';wrap.appendChild(e);}
+    for(let d=1;d<=dim;d++){
+      const cell=document.createElement('div');cell.className='cal-day';cell.textContent=d;
+      const dt=new Date(calYear,calMonth,d);
+      if(dt<today){cell.classList.add('disabled');}
+      else{
+        if(state.date&&state.date.getTime()===dt.getTime())cell.classList.add('sel');
+        cell.onclick=()=>{state.date=dt;renderCal();
+          const sd=document.getElementById('s-date');sd.classList.remove('empty');
+          sd.querySelector('.v').textContent=d+' '+MONTHS_SHORT[calMonth]+'.';};
+      }
+      wrap.appendChild(cell);
+    }
+  }
+  function navM(dir){
+    calMonth+=dir;
+    if(calMonth>SEASON_END_MONTH){calMonth=SEASON_START_MONTH;calYear++;}
+    else if(calMonth<SEASON_START_MONTH){calMonth=SEASON_END_MONTH;calYear--;}
+    if(calYear<SEASON_MIN_YEAR){calYear=SEASON_MIN_YEAR;calMonth=SEASON_START_MONTH;}
+    if(calYear>SEASON_MAX_YEAR){calYear=SEASON_MAX_YEAR;calMonth=SEASON_END_MONTH;}
+    renderCal();
+  }
+  document.addEventListener('change',e=>{if(e.target.id==='flexDates')state.flex=e.target.checked;});
+
+  function validate(){document.getElementById('next').disabled=(state.step===1&&!state.circ);}
+  function go(dir){
+    if(dir>0&&state.step===4)return submit();
+    state.step+=dir;
+    pages.forEach((p,i)=>document.getElementById(p).classList.toggle('on',i===state.step-1));
+    document.querySelectorAll('.step-item').forEach((s,i)=>{
+      s.classList.toggle('done',i<state.step-1);
+      s.classList.toggle('active',i===state.step-1);
+      s.querySelector('.step-circle').textContent=(i<state.step-1)?'✓':(i+1);
+    });
+    document.querySelectorAll('.step-line').forEach((l,i)=>l.classList.toggle('done',i<state.step-1));
+    document.getElementById('prev').style.visibility=state.step>1?'visible':'hidden';
+    document.getElementById('next').textContent=state.step===4?'Send my request →':'Continue →';
+    if(state.step===3)renderCal();
+    validate();window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function submit(){
+    const fn=document.getElementById('fname').value.trim();
+    const ln=document.getElementById('lname').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const country=document.getElementById('country').value.trim();
+    const msg=document.getElementById('msg').value.trim();
+    const opts=state.opts.length?state.opts.join(', '):'None';
+    let dstr='To be defined';
+    if(state.date)dstr=state.date.getDate()+' '+MONTHS[state.date.getMonth()]+(state.flex?' (flexible)':'');
+
+    document.getElementById('emailMissing').style.display='none';
+    document.getElementById('sendError').style.display='none';
+    if(!email){
+      document.getElementById('emailMissing').style.display='block';
+      return;
+    }
+
+    const nextBtn=document.getElementById('next');
+    nextBtn.disabled=true;
+    nextBtn.textContent='Sending…';
+
+    const fd=new FormData();
+    fd.append('access_key', '1d833707-2abd-4b02-b765-cbe2740789f9');
+    fd.append('subject', 'New quote request — Joltoo Aventures (EN)');
+    fd.append('from_name', (fn+' '+ln).trim() || 'Joltoo Aventures website');
+    fd.append('First name', fn);
+    fd.append('Last name', ln);
+    fd.append('email', email);
+    fd.append('Phone', phone);
+    fd.append('Country', country);
+    fd.append('Circuit', state.circ||'Tailor-made');
+    fd.append('Travelers', state.pax);
+    fd.append('Options', opts);
+    fd.append('Desired departure', dstr);
+    fd.append('Message', msg || '—');
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: fd
+    }).then(r => r.json()).then(data => {
+      if (!data.success) throw new Error('send failed');
+      document.getElementById('dname').textContent=fn?fn+'!':'!';
+      document.getElementById('drecap').innerHTML=
+        '<div class="sline"><span class="k">Circuit</span><span class="v">'+(state.circ||'Tailor-made')+'</span></div>'+
+        '<div class="sline"><span class="k">Travelers</span><span class="v">'+state.pax+'</span></div>'+
+        '<div class="sline"><span class="k">Options</span><span class="v">'+opts+'</span></div>'+
+        '<div class="sline"><span class="k">Departure</span><span class="v">'+dstr+'</span></div>';
+      pages.forEach(p=>document.getElementById(p).classList.remove('on'));
+      document.getElementById('pdone').classList.add('on');
+      document.getElementById('navbtns').style.display='none';
+      document.querySelectorAll('.step-item').forEach(s=>{s.classList.add('done');s.classList.remove('active');s.querySelector('.step-circle').textContent='✓';});
+      document.querySelectorAll('.step-line').forEach(l=>l.classList.add('done'));
+      document.getElementById('summary').style.opacity='.5';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }).catch(() => {
+      nextBtn.disabled=false;
+      nextBtn.textContent='Try again →';
+      document.getElementById('sendError').style.display='block';
+    });
+  }
+  // Preselect circuit from a link ?circuit=6-jours|7-jours|8-jours|9-jours|10-jours
+  const preselectKey = new URLSearchParams(window.location.search).get('circuit');
+  if (preselectKey) {
+    const match = document.querySelector('#circuits .circ[data-key="' + preselectKey + '"]');
+    if (match) match.click();
+  }
+
+  updateSummary();
+  validate();
+</script>
+</body>
+</html>
