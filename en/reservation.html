@@ -210,6 +210,13 @@
   .recap .sline{color:var(--ink)}
   .recap .sline .k{color:var(--stone)}
   .recap .sline:last-child{border-bottom:none}
+
+  .lang-float{position:fixed;bottom:18px;right:18px;z-index:150;display:flex;gap:6px;background:rgba(20,20,15,.85);backdrop-filter:blur(8px);border-radius:999px;padding:6px;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+  .lang-float a{width:34px;height:34px;border-radius:50%;display:block;overflow:hidden;text-decoration:none;opacity:.5;transition:opacity .2s,transform .2s}
+  .lang-float a:hover{opacity:1;transform:scale(1.08)}
+  .lang-float a.active{opacity:1;box-shadow:0 0 0 2px #fff}
+  .lang-float a svg{width:100%;height:100%;display:block}
+  @media(max-width:480px){.lang-float{bottom:14px;right:14px;padding:5px;gap:5px}.lang-float a{width:30px;height:30px}}
 </style>
 </head>
 <body>
@@ -226,10 +233,7 @@
     <img src="/images/hero-vallee.jpg" alt="Mountain pass in Kyrgyzstan" width="1500" height="2000">
     <div class="topbar">
       <div class="brand">JOLTOO<b>·</b>AVENTURES</div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <a href="/reservation.html" class="backlink" style="background:transparent;border-color:rgba(255,255,255,.4)">FR</a>
-        <a href="/en/index.html" class="backlink">← Back</a>
-      </div>
+      <a href="/en/index.html" class="backlink">← Back</a>
     </div>
     <div class="htext">
       <div class="ey">Booking request · No commitment</div>
@@ -612,5 +616,10 @@
   updateSummary();
   validate();
 </script>
+
+<div class="lang-float" role="group" aria-label="Choisir la langue / Choose language">
+  <a href="/reservation.html" aria-label="Français" hreflang="fr" lang="fr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="8" height="24" fill="#0055A4"/><rect x="16" width="8" height="24" fill="#EF4135"/></svg></a>
+  <a href="/en/reservation.html" class="active" aria-label="English" hreflang="en" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#B22234"/><g fill="#fff"><rect y="2.4" width="24" height="2.4"/><rect y="7.2" width="24" height="2.4"/><rect y="12" width="24" height="2.4"/><rect y="16.8" width="24" height="2.4"/><rect y="21.6" width="24" height="2.4"/></g><rect width="11" height="13" fill="#3C3B6E"/></svg></a>
+</div>
 </body>
 </html>
